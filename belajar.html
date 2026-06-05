@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Belajar - MathEdu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="belajar.css">
+</head>
+<body>
+
+    <div class="background-overlay">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="belajar.html" class="logo transition-link">
+            <i class="fa-solid fa-square-root-variable"></i>
+            <span>MathEdu</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="transition-link"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="fungsi-linier.html" class="transition-link"><i class="fa-solid fa-chart-line"></i> Fungsi Linier</a></li>
+            <li><a href="fungsi-kuadrat.html" class="transition-link"><i class="fa-solid fa-wave-square"></i> Fungsi Kuadrat</a></li>
+            <li><a href="statistika-dasar.html" class="transition-link"><i class="fa-solid fa-chart-pie"></i> Statistika Dasar</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-layout-wrapper">
+        
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Selamat Datang <span class="text-gradient">Sahabat Edu! 🚀</span></h1>
+                <p>
+                    Pelajari konsep matematika dan statistika dengan tampilan modern, 
+                    interaktif, dan menyenangkan. Pilih modul materi di bawah untuk memulai eksperimen visual.
+                </p>
+                <button class="btn" onclick="document.getElementById('materi').scrollIntoView({behavior: 'smooth'});">
+                    Mulai Eksplorasi <i class="fa-solid fa-arrow-down" style="margin-left: 8px;"></i>
+                </button>
+            </div>
+        </section>
+
+        <section class="materi-container" id="materi">
+
+            <a href="fungsi-linier.html" class="materi-card transition-link">
+                <div class="card-glow-bg"></div>
+                <div class="icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
+                <h2>Fungsi Linier</h2>
+                <p>Belajar gradien, persamaan garis, dan simulasi grafik linier secara visual interaktif.</p>
+                <span class="learn-more">Pelajari Modul <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="fungsi-kuadrat.html" class="materi-card transition-link">
+                <div class="card-glow-bg"></div>
+                <div class="icon-wrapper"><i class="fa-solid fa-wave-square"></i></div>
+                <h2>Fungsi Kuadrat</h2>
+                <p>Memahami karakteristik parabola, esensi nilai diskriminan, dan pencarian titik puncak otomatis.</p>
+                <span class="learn-more">Pelajari Modul <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="statistika-dasar.html" class="materi-card transition-link">
+                <div class="card-glow-bg"></div>
+                <div class="icon-wrapper"><i class="fa-solid fa-chart-pie"></i></div>
+                <h2>Statistika Dasar</h2>
+                <p>Kalkulasi cepat data tunggal meliputi mean, median, modus, serta representasi diagram frekuensi.</p>
+                <span class="learn-more">Pelajari Modul <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Aktifkan state halaman (memicu fade-in global & animasi masuk kartu)
+            setTimeout(() => {
+                document.body.classList.add("page-active");
+            }, 50);
+
+            // Interseptor Link untuk Animasi Fade-Out sebelum pindah halaman
+            const links = document.querySelectorAll(".transition-link");
+            links.forEach(link => {
+                link.addEventListener("click", function(e) {
+                    const href = this.getAttribute("href");
+                    if (href && href !== "#") {
+                        e.preventDefault();
+                        
+                        // Picu animasi keluar
+                        document.body.classList.add("page-exit");
+                        
+                        // Tunggu animasi CSS fade-out selesai baru redirect
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+/* ==========================================================================
+   RESET & SYSTEM BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================================================
+   SISTEM ANIMASI UTAMA (FADE-IN & FADE-OUT HALAMAN)
+   ========================================================================== */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #070b12, #0f172a, #142850, #1e3a8a);
+    color: #f8fafc;
+    overflow-x: hidden;
+    position: relative;
+    
+    /* State Awal: Transparan & agak turun ke bawah */
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* State Masuk (Fade-In) */
+body.page-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* State Keluar (Fade-Out) */
+body.page-exit {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.98);
+    transition: opacity 0.45s ease-in, transform 0.45s ease-in;
+    background: #070b12 !important;
+}
+
+/* ==========================================================================
+   DYNAMIC AMBIENT BACKGROUND
+   ========================================================================== */
+.background-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.28;
+    animation: floatBg 22s infinite alternate ease-in-out;
+}
+
+.circle-1 {
+    width: 600px;
+    height: 600px;
+    background: #0ea5e9;
+    top: -100px;
+    left: -50px;
+}
+
+.circle-2 {
+    width: 650px;
+    height: 650px;
+    background: #a855f7;
+    bottom: 10%;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.circle-3 {
+    width: 400px;
+    height: 400px;
+    background: #2dd4bf;
+    top: 40%;
+    left: 35%;
+    opacity: 0.15;
+    animation-delay: -8s;
+}
+
+@keyframes floatBg {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 50px) scale(1.08); }
+}
+
+/* ==========================================================================
+   LAYOUT WRAPPER (KONTEN DI TENGAH SEMPURNA)
+   ========================================================================== */
+.main-layout-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    padding-top: 90px; 
+    z-index: 2;
+    position: relative;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: rgba(7, 11, 18, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i { color: #0ea5e9; }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #94a3b8;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #0ea5e9;
+}
+
+/* ==========================================================================
+   HERO SECTION WITH ENTRANCE ANIMATION
+   ========================================================================== */
+.hero {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 24px;
+}
+
+.hero-content {
+    max-width: 820px;
+    background: rgba(15, 23, 42, 0.5);
+    padding: 45px 45px;
+    border-radius: 32px;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    
+    /* Animasi Masuk Judul Utama */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUpHero 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.1s;
+}
+
+@keyframes slideUpHero {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #0ea5e9, #2dd4bf, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.btn {
+    padding: 15px 38px;
+    border: none;
+    border-radius: 100px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #0ea5e9, #a855f7);
+    color: #ffffff;
+    box-shadow: 0 15px 30px rgba(14, 165, 233, 0.4);
+}
+
+/* ==========================================================================
+   MATERIAL CARDS CONTAINER & STAGGERED BAR ANIMATION
+   ========================================================================== */
+.materi-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 25px 8% 80px;
+    flex-wrap: wrap;
+}
+
+.materi-card {
+    text-decoration: none;
+    color: #f8fafc;
+    width: 330px;
+    background: rgba(15, 23, 42, 0.45);
+    border-radius: 28px;
+    padding: 45px 30px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* STATE AWAL KARTU: Sembunyi menanti aba-aba animasi */
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+/* ENGINE ANIMASI BAR BERURUTAN (STAGGERED ENTRANCE) */
+body.page-active .materi-card {
+    animation: lintasBarMasuk 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Delay Masing-Masing Bar Kartu (Muncul bergantian super smooth!) */
+body.page-active .materi-card:nth-child(1) { animation-delay: 0.3s; }
+body.page-active .materi-card:nth-child(2) { animation-delay: 0.45s; }
+body.page-active .materi-card:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes lintasBarMasuk {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efek Lapisan Cahaya Hover */
+.card-glow-bg {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.4) 0%, rgba(168, 85, 247, 0) 70%);
+    top: -40px;
+    right: -40px;
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.icon-wrapper {
+    width: 75px;
+    height: 75px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.2rem;
+    color: #0ea5e9;
+    margin-bottom: 25px;
+    transition: all 0.4s ease;
+}
+
+.materi-card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.materi-card p {
+    font-size: 0.92rem;
+    color: #94a3b8;
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.learn-more {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0ea5e9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Hover States Dinamis */
+.materi-card:hover {
+    transform: translateY(-10px);
+    background: rgba(20, 32, 58, 0.6);
+    border-color: rgba(14, 165, 233, 0.35);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.materi-card:hover .card-glow-bg {
+    transform: scale(1.8);
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.5) 0%, rgba(14, 165, 233, 0) 70%);
+}
+
+.materi-card:hover .icon-wrapper {
+    background: linear-gradient(135deg, #0ea5e9, #a855f7);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 10px 22px rgba(14, 165, 233, 0.4);
+    transform: scale(1.08) rotate(5deg);
+}
+
+.materi-card:hover .learn-more {
+    color: #a855f7;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT SYSTEM
+   ========================================================================== */
+@media(max-width: 900px) {
+    .main-layout-wrapper { padding-top: 140px; }
+    .hero-content h1 { font-size: 2.3rem; }
+    .materi-card { width: 100%; max-width: 350px; }
+}
+
+@media(max-width: 650px) {
+    .navbar { flex-direction: column; gap: 12px; padding: 15px 20px; }
+    .nav-links { width: 100%; justify-content: space-between; }
+    .nav-links a { font-size: 0.85rem; gap: 4px; }
+}

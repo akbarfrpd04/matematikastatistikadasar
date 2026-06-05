@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistika Dasar - MathEdu</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="statistika-dasar.css">
+</head>
+<body class="fade-in">
+
+    <div class="background-overlay">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="belajar.html" class="logo">
+            <i class="fa-solid fa-chart-bar"></i>
+            <span>Statistika Dasar</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="belajar.html"><i class="fa-solid fa-house"></i> Kembali</a></li>
+            <li><a href="#materi">Materi</a></li>
+            <li><a href="#simulasi">Input Data</a></li>
+            <li><a href="#grafik">Visualisasi</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Modul <span class="text-gradient">Statistika Dasar</span></h1>
+            <p>
+                Pelajari ukuran pemusatan data tunggal meliputi rata-rata (Mean), 
+                nilai tengah (Median), dan nilai yang sering muncul (Modus) secara interaktif.
+            </p>
+            <button class="btn" onclick="document.getElementById('materi').scrollIntoView({behavior:'smooth'})">
+                Mulai Belajar <i class="fa-solid fa-book-open" style="margin-left: 8px;"></i>
+            </button>
+        </div>
+    </section>
+
+    <section class="materi" id="materi">
+        <div class="materi-header">
+            <h2>Ukuran Pemusatan Data</h2>
+            <p>Konsep dasar analisis data tunggal untuk menarik kesimpulan dari sekumpulan informasi angka.</p>
+        </div>
+        
+        <div class="materi-grid">
+            <div class="card">
+                <div class="icon-wrap"><i class="fa-solid fa-calculator"></i></div>
+                <h2>Mean (Rata-rata)</h2>
+                <p>Mean adalah jumlah keseluruhan nilai data dibagi dengan banyaknya data yang diamati.</p>
+                <div class="formula-box">Mean = Σx / n</div>
+                <ul class="formula-details">
+                    <li><strong>Σx:</strong> Jumlah seluruh nilai data</li>
+                    <li><strong>n:</strong> Banyaknya sampel data</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrap"><i class="fa-solid fa-arrows-left-right-to-line"></i></div>
+                <h2>Median (Nilai Tengah)</h2>
+                <p>Median adalah nilai tengah dari sekumpulan data yang <strong>telah diurutkan</strong> dari terkecil ke terbesar.</p>
+                <ul class="formula-details">
+                    <li><strong>Data Ganjil:</strong> Nilai tepat di posisi tengah.</li>
+                    <li><strong>Data Genap:</strong> Rata-rata dari dua nilai di posisi tengah.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrap"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                <h2>Modus</h2>
+                <p>Modus adalah data yang memiliki frekuensi kemunculan paling banyak atau paling sering terjadi di dalam sampel.</p>
+                <ul class="formula-details">
+                    <li>Dapat memiliki lebih dari satu modus (Multimodus).</li>
+                    <li>Bisa tidak memiliki modus jika frekuensi semua data sama.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="contoh-soal-card">
+            <h3><i class="fa-solid fa-chalkboard-user"></i> Contoh Analisis Kasus Data Tunggal</h3>
+            <p style="color: #cbd5e1; margin-bottom: 20px;">Diberikan sampel data acak: <strong>4, 7, 4, 6, 9</strong></p>
+            <div class="soal-grid">
+                <div class="soal-step">
+                    <h5>Kalkulasi Mean</h5>
+                    <p>Mean = (4 + 7 + 4 + 6 + 9) / 5<br>Mean = 30 / 5 = <strong>6.0</strong></p>
+                </div>
+                <div class="soal-step">
+                    <h5>Kalkulasi Median</h5>
+                    <p>Urutkan data: 4, 4, <strong>6</strong>, 7, 9<br>Nilai tengah ganjil = <strong>6</strong></p>
+                </div>
+                <div class="soal-step">
+                    <h5>Kalkulasi Modus</h5>
+                    <p>Angka 4 muncul sebanyak 2 kali.<br>Modus data = <strong>4</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="simulasi" id="simulasi">
+        <div class="simulasi-box">
+            <div class="icon-wrap" style="margin: 0 auto 20px; background: rgba(45, 212, 191, 0.15); color: #2dd4bf;"><i class="fa-solid fa-keyboard"></i></div>
+            <h2>Laboratorium Olah Data</h2>
+            <p>Masukkan deretan angka data tunggal dipisahkan dengan tanda koma (,)</p>
+
+            <div class="input-group">
+                <div class="field" style="grid-column: span 2;">
+                    <label for="inputData">Input Deret Data</label>
+                    <input type="text" id="inputData" placeholder="Contoh: 10, 20, 20, 30, 40, 50, 20, 40" value="10, 20, 20, 30, 40, 50, 20, 40">
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="prosesStatistik()">
+                <i class="fa-solid fa-chart-line"></i> Analisis & Transformasikan Data
+            </button>
+
+            <div class="hasil-statistik-grid" id="panelHasil" style="display: none;">
+                <div class="hasil-card">
+                    <span class="title">MEAN</span>
+                    <span class="value" id="resMean">0</span>
+                </div>
+                <div class="hasil-card">
+                    <span class="title">MEDIAN</span>
+                    <span class="value" id="resMedian">0</span>
+                </div>
+                <div class="hasil-card">
+                    <span class="title">MODUS</span>
+                    <span class="value" id="resModus">0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="grafik-section" id="grafik">
+        <div class="grafik-grid-box">
+            <div class="grafik-box">
+                <h2>Diagram Batang (Distribusi Frekuensi)</h2>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            <div class="grafik-box">
+                <h2>Diagram Garis (Tren Data)</h2>
+                <div class="chart-container">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="statistika-dasar.js"></script>
+</body>
+</html>

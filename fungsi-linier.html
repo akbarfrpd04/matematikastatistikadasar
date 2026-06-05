@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fungsi Linier - MathEdu</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="fungsi-linier.css">
+</head>
+<body>
+
+    <div class="background-overlay">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="belajar.html" class="logo transition-link">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Fungsi Linier</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="belajar.html" class="back-btn transition-link"><i class="fa-solid fa-arrow-left"></i> Kembali</a></li>
+            <li><a href="#materi">Materi</a></li>
+            <li><a href="#simulasi">Simulasi</a></li>
+            <li><a href="#grafik">Grafik</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Modul <span class="text-gradient">Fungsi Linier</span></h1>
+            <p>
+                Pelajari konsep fungsi linier, gradien kemiringan, 
+                dan visualisasi grafik garis lurus secara interaktif dan real-time.
+            </p>
+            <button class="btn" onclick="document.getElementById('materi').scrollIntoView({behavior:'smooth'})">
+                Mulai Belajar <i class="fa-solid fa-book-open" style="margin-left: 8px;"></i>
+            </button>
+        </div>
+    </section>
+
+    <section class="materi" id="materi">
+        <div class="materi-header">
+            <h2>Eksplorasi Teori Dasar</h2>
+            <p>Pahami konsep fundamental persamaan garis lurus sebelum melakukan simulasi mandiri.</p>
+        </div>
+        
+        <div class="materi-grid">
+            <div class="card">
+                <div class="card-glow"></div>
+                <div class="icon-wrap"><i class="fa-solid fa-book"></i></div>
+                <h2>Definisi & Bentuk Umum</h2>
+                <p>Fungsi linear adalah fungsi matematika yang grafiknya berbentuk garis lurus dan memiliki pangkat tertinggi variabel sama dengan satu.</p>
+                <div class="formula-box">f(x) = mx + c</div>
+                <ul class="formula-details">
+                    <li><strong>x:</strong> Variabel bebas</li>
+                    <li><strong>y / f(x):</strong> Variabel terikat</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-glow"></div>
+                <div class="icon-wrap"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <h2>Gradien & Konstanta</h2>
+                <p>Karakteristik arah dan titik potong utama grafik ditentukan oleh dua buah nilai konstan penyusun struktur utama fungsi:</p>
+                <ul class="formula-details">
+                    <li><strong>m (Gradien):</strong> Mengatur tingkat kemiringan atau arah kecondongan dari garis lurus.</li>
+                    <li><strong>c (Konstanta):</strong> Menandakan lokasi titik potong grafik tepat pada sumbu Y.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-glow"></div>
+                <div class="icon-wrap"><i class="fa-solid fa-gears"></i></div>
+                <h2>Metode Gambar Grafik</h2>
+                <p>Untuk melukis grafik fungsi garis lurus pada koordinat kartesius, gunakan langkah taktis berikut:</p>
+                <ol class="step-details">
+                    <li>Tentukan titik potong sumbu X (atur nilai <strong>y = 0</strong>).</li>
+                    <li>Tentukan titik potong sumbu Y (atur nilai <strong>x = 0</strong>).</li>
+                    <li>Tarik garis lurus penuh yang menghubungkan kedua koordinat tersebut.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="contoh-soal-card">
+            <h3><i class="fa-solid fa-chalkboard-user"></i> Studi Kasus Analisis Fungsi: f(x) = 2x + 4</h3>
+            <div class="soal-grid">
+                <div class="soal-step">
+                    <h5>1. Titik Potong Sumbu X (y = 0)</h5>
+                    <p>0 = 2x + 4  ➜  2x = -4  ➜  <strong>x = -2</strong></p>
+                    <span class="badge">Koordinat: (-2, 0)</span>
+                </div>
+                <div class="soal-step">
+                    <h5>2. Titik Potong Sumbu Y (x = 0)</h5>
+                    <p>y = 2(0) + 4  ➜  <strong>y = 4</strong></p>
+                    <span class="badge">Koordinat: (0, 4)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="simulasi" id="simulasi">
+        <div class="simulasi-box">
+            <div class="icon-wrap" style="margin: 0 auto 20px;"><i class="fa-solid fa-sliders"></i></div>
+            <h2>Laboratorium Simulasi</h2>
+            <p>Masukkan nilai parameter di bawah ini untuk melihat perubahan karakteristik persamaan secara instan.</p>
+
+            <div class="input-group">
+                <div class="field">
+                    <label for="m">Gradien (m)</label>
+                    <input type="number" id="m" placeholder="Contoh: 2" value="2">
+                </div>
+                <div class="field">
+                    <label for="c">Konstanta (c)</label>
+                    <input type="number" id="c" placeholder="Contoh: 4" value="4">
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="gambarGrafik()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Ambil Data & Render Grafik
+            </button>
+
+            <div class="hasil" id="hasil">
+                Persamaan fungsi siap diuji coba.
+            </div>
+        </div>
+    </section>
+
+    <section class="grafik-section" id="grafik">
+        <div class="grafik-box">
+            <h2>Papan Visualisasi Koordinat</h2>
+            <p class="chart-note"><i class="fa-solid fa-circle-info"></i> Gunakan scroll mouse atau cubit layar untuk melakukan Zoom In/Out.</p>
+            <div class="chart-container">
+                <canvas id="grafikChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <script src="fungsi-linier.js"></script>
+    <script>
+        // JS Pemicu Transisi Fade Masuk & Keluar Halaman
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(() => {
+                document.body.classList.add("page-active");
+            }, 50);
+
+            const links = document.querySelectorAll(".transition-link");
+            links.forEach(link => {
+                link.addEventListener("click", function(e) {
+                    const href = this.getAttribute("href");
+                    if (href && href !== "#") {
+                        e.preventDefault();
+                        document.body.classList.add("page-exit");
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
